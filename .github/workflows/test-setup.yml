@@ -52,7 +52,7 @@ jobs:
             ${{ steps.set-up-homebrew.outputs.gems-path }}
           key: lima-${{ steps.lima-actions-setup.outputs.version }}-${{ runner.os }}-rubygems-${{ steps.set-up-homebrew.outputs.gems-hash }}
           restore-keys: ${{ runner.os }}-rubygems-
-      - uses: azure/setup-helm@v5.0.1
+      - uses: azure/setup-helm@v5.1.0
         id: install_helm
       - uses: azure/setup-kubectl@v5
         id: install_kubectl
@@ -71,6 +71,11 @@ jobs:
           ipcalc --version
           kubectl version --client
           helm version
+      # Work around QEMU aborting on user-v2 networking with io_uring:
+      # https://github.com/lima-vm/lima/issues/5722
+      - name: Disable io_uring for QEMU
+        shell: bash
+        run: sudo sysctl -w kernel.io_uring_disabled=1
       - name: Setup kubernetes
         shell: bash
         run: ./setup.sh
