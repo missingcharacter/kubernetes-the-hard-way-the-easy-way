@@ -9,13 +9,14 @@ All scripts are available to learn how it is built.
 
 ## Specs
 
-- Ubuntu 24.04
-- Kubernetes 1.33.2
-- etcd 3.6.1
-- containerd 2.1.3 (via limactl VM)
-- cni plugins 1.7.1
-- cilium 1.17.5 (via helm chart)
-- coredns 1.43.0 (via helm chart)
+- Ubuntu 26.04
+- Kubernetes 1.38.0
+- etcd 3.7.5
+- containerd 2.4.4 (via limactl VM)
+- crictl 1.38.0
+- cni plugins 1.10.0
+- cilium 1.20.6 (via helm chart)
+- coredns 1.50.10 (via helm chart)
 
 ## Requirements
 
@@ -47,7 +48,7 @@ All scripts are available to learn how it is built.
   - linux:
 
     ```shell
-    wget https://dl.k8s.io/release/v1.33.2/bin/linux/amd64/kubectl
+    wget https://dl.k8s.io/release/v1.38.0/bin/linux/amd64/kubectl
     chmod +x kubectl
     sudo mv kubectl /usr/local/bin/
     ```
@@ -55,7 +56,7 @@ All scripts are available to learn how it is built.
   - mac:
 
     ```shell
-    curl -o kubectl https://dl.k8s.io/release/v1.33.2/bin/darwin/amd64/kubectl
+    curl -o kubectl https://dl.k8s.io/release/v1.38.0/bin/darwin/amd64/kubectl
     chmod +x kubectl
     sudo mv kubectl /usr/local/bin/
     ```
